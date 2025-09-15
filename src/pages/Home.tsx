@@ -341,115 +341,115 @@ export default function Home({ member }: { member?: { name: string; email: strin
           </div>
         )
 
-      case 'dashboard':
-        return (
-          <div className="space-y-8">
-            <div className="text-center mb-8">
-              <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">Tableau de Bord</h2>
-              <p className="text-gray-600 dark:text-gray-400">Vue d'ensemble de votre productivité</p>
-            </div>
+      // case 'dashboard':
+      //   return (
+      //     <div className="space-y-8">
+      //       <div className="text-center mb-8">
+      //         <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">Tableau de Bord</h2>
+      //         <p className="text-gray-600 dark:text-gray-400">Vue d'ensemble de votre productivité</p>
+      //       </div>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-              {/* Cartes statistiques */}
-              {[
-                { id: 'total', title: 'Tâches totales', value: taskStats.total, icon: '📋', color: 'from-blue-500 to-blue-600' },
-                { id: 'completed', title: 'Terminées', value: taskStats.completed, icon: '✅', color: 'from-green-500 to-green-600' },
-                { id: 'pending', title: 'En cours', value: taskStats.pending, icon: '⏳', color: 'from-orange-500 to-orange-600' },
-                { id: 'urgent', title: 'Urgentes', value: taskStats.urgent, icon: '⚠️', color: 'from-red-500 to-red-600' },
-              ].map(stat => (
-                <div key={stat.id} className={`bg-gradient-to-r ${stat.color} rounded-2xl p-6 text-white shadow-lg`}>
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="text-sm opacity-80">{stat.title}</p>
-                      <p className="text-3xl font-bold">{stat.value}</p>
-                    </div>
-                    <span className="text-4xl">{stat.icon}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
+      //       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      //         {/* Cartes statistiques */}
+      //         {[
+      //           { id: 'total', title: 'Tâches totales', value: taskStats.total, icon: '📋', color: 'from-blue-500 to-blue-600' },
+      //           { id: 'completed', title: 'Terminées', value: taskStats.completed, icon: '✅', color: 'from-green-500 to-green-600' },
+      //           { id: 'pending', title: 'En cours', value: taskStats.pending, icon: '⏳', color: 'from-orange-500 to-orange-600' },
+      //           { id: 'urgent', title: 'Urgentes', value: taskStats.urgent, icon: '⚠️', color: 'from-red-500 to-red-600' },
+      //         ].map(stat => (
+      //           <div key={stat.id} className={`bg-gradient-to-r ${stat.color} rounded-2xl p-6 text-white shadow-lg`}>
+      //             <div className="flex items-center justify-between">
+      //               <div>
+      //                 <p className="text-sm opacity-80">{stat.title}</p>
+      //                 <p className="text-3xl font-bold">{stat.value}</p>
+      //               </div>
+      //               <span className="text-4xl">{stat.icon}</span>
+      //             </div>
+      //           </div>
+      //         ))}
+      //       </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-              {/* Graphique de progression */}
-              <div className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
-                <h3 className="text-xl font-bold mb-4">Progression des tâches</h3>
-                <div className="h-64 flex items-center justify-center">
-                  <div className="text-center">
-                    <div className="relative w-40 h-40 mx-auto mb-4">
-                      <svg className="w-full h-full" viewBox="0 0 100 100">
-                        <circle
-                          className="text-gray-200 dark:text-gray-700"
-                          strokeWidth="10"
-                          stroke="currentColor"
-                          fill="transparent"
-                          r="40"
-                          cx="50"
-                          cy="50"
-                        />
-                        <circle
-                          className="text-blue-600 dark:text-blue-400"
-                          strokeWidth="10"
-                          stroke="currentColor"
-                          fill="transparent"
-                          r="40"
-                          cx="50"
-                          cy="50"
-                          strokeDasharray={`${(taskStats.completed / Math.max(taskStats.total, 1)) * 251.2} 251.2`}
-                          strokeLinecap="round"
-                          transform="rotate(-90 50 50)"
-                        />
-                      </svg>
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <span className="text-2xl font-bold">
-                          {taskStats.total > 0 ? Math.round((taskStats.completed / taskStats.total) * 100) : 0}%
-                        </span>
-                      </div>
-                    </div>
-                    <p className="text-gray-600 dark:text-gray-400">Taux de complétion</p>
-                  </div>
-                </div>
-              </div>
+      //       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      //         {/* Graphique de progression */}
+      //         <div className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+      //           <h3 className="text-xl font-bold mb-4">Progression des tâches</h3>
+      //           <div className="h-64 flex items-center justify-center">
+      //             <div className="text-center">
+      //               <div className="relative w-40 h-40 mx-auto mb-4">
+      //                 <svg className="w-full h-full" viewBox="0 0 100 100">
+      //                   <circle
+      //                     className="text-gray-200 dark:text-gray-700"
+      //                     strokeWidth="10"
+      //                     stroke="currentColor"
+      //                     fill="transparent"
+      //                     r="40"
+      //                     cx="50"
+      //                     cy="50"
+      //                   />
+      //                   <circle
+      //                     className="text-blue-600 dark:text-blue-400"
+      //                     strokeWidth="10"
+      //                     stroke="currentColor"
+      //                     fill="transparent"
+      //                     r="40"
+      //                     cx="50"
+      //                     cy="50"
+      //                     strokeDasharray={`${(taskStats.completed / Math.max(taskStats.total, 1)) * 251.2} 251.2`}
+      //                     strokeLinecap="round"
+      //                     transform="rotate(-90 50 50)"
+      //                   />
+      //                 </svg>
+      //                 <div className="absolute inset-0 flex items-center justify-center">
+      //                   <span className="text-2xl font-bold">
+      //                     {taskStats.total > 0 ? Math.round((taskStats.completed / taskStats.total) * 100) : 0}%
+      //                   </span>
+      //                 </div>
+      //               </div>
+      //               <p className="text-gray-600 dark:text-gray-400">Taux de complétion</p>
+      //             </div>
+      //           </div>
+      //         </div>
 
-              {/* Performance globale */}
-              <div className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
-                <h3 className="text-xl font-bold mb-4">Performance globale</h3>
-                <div className="space-y-4">
-                  <div className="text-center">
-                    <div className="text-4xl font-bold text-blue-600 dark:text-blue-400">
-                      {taskStats.total > 0 ? Math.round((taskStats.completed / taskStats.total) * 100) : 0}%
-                    </div>
-                    <p className="text-gray-600 dark:text-gray-400">Taux de complétion global</p>
-                  </div>
-                  <div className="grid grid-cols-2 gap-4 text-center">
-                    <div>
-                      <div className="text-2xl font-bold text-green-600">{taskStats.completed}</div>
-                      <div className="text-sm text-gray-600 dark:text-gray-400">Terminées</div>
-                    </div>
-                    <div>
-                      <div className="text-2xl font-bold text-orange-600">{taskStats.pending}</div>
-                      <div className="text-sm text-gray-600 dark:text-gray-400">En cours</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+      //         {/* Performance globale */}
+      //         <div className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+      //           <h3 className="text-xl font-bold mb-4">Performance globale</h3>
+      //           <div className="space-y-4">
+      //             <div className="text-center">
+      //               <div className="text-4xl font-bold text-blue-600 dark:text-blue-400">
+      //                 {taskStats.total > 0 ? Math.round((taskStats.completed / taskStats.total) * 100) : 0}%
+      //               </div>
+      //               <p className="text-gray-600 dark:text-gray-400">Taux de complétion global</p>
+      //             </div>
+      //             <div className="grid grid-cols-2 gap-4 text-center">
+      //               <div>
+      //                 <div className="text-2xl font-bold text-green-600">{taskStats.completed}</div>
+      //                 <div className="text-sm text-gray-600 dark:text-gray-400">Terminées</div>
+      //               </div>
+      //               <div>
+      //                 <div className="text-2xl font-bold text-orange-600">{taskStats.pending}</div>
+      //                 <div className="text-sm text-gray-600 dark:text-gray-400">En cours</div>
+      //               </div>
+      //             </div>
+      //           </div>
+      //         </div>
 
-              {/* Activité récente */}
-              <div className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
-                <h3 className="text-xl font-bold mb-4">Activité récente</h3>
-                <div className="space-y-3">
-                  {allTodos.slice(0, 3).map(task => (
-                    <div key={task.id} className="flex items-center p-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
-                      <div className="flex-1">
-                        <div className="font-medium text-sm text-gray-900 dark:text-white truncate">{task.title}</div>
-                        <div className="text-xs text-gray-500 dark:text-gray-400">👤 {task.member}</div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        )
+      //         {/* Activité récente */}
+      //         <div className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
+      //           <h3 className="text-xl font-bold mb-4">Activité récente</h3>
+      //           <div className="space-y-3">
+      //             {allTodos.slice(0, 3).map(task => (
+      //               <div key={task.id} className="flex items-center p-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
+      //                 <div className="flex-1">
+      //                   <div className="font-medium text-sm text-gray-900 dark:text-white truncate">{task.title}</div>
+      //                   <div className="text-xs text-gray-500 dark:text-gray-400">👤 {task.member}</div>
+      //                 </div>
+      //               </div>
+      //             ))}
+      //           </div>
+      //         </div>
+      //       </div>
+      //     </div>
+      //   )
       
       default:
         return null
